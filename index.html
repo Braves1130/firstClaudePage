@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CorpLean – Individuelle, webbasierte Lernkonzepte für Unternehmen im verarbeitenden und produzierenden Gewerbe. Maßgeschneidert, praxisnah, effizient." />
+  <title>CorpLean – Professionelle Lernlösungen für die Industrie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Hauptnavigation">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo"
+         data-i18n-aria="nav.aria_logo"
+         aria-label="CorpLean Startseite">Corp<span>Lean</span></a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#leistungen" data-i18n="nav.leistungen">Leistungen</a></li>
+        <li><a href="#vorteile"   data-i18n="nav.vorteile">Vorteile</a></li>
+        <li><a href="#simulation" data-i18n="nav.simulation">Simulation</a></li>
+        <li><a href="#kontakt"    data-i18n="nav.kontakt">Kontakt</a></li>
+      </ul>
+
+      <!-- Sprachumschalter -->
+      <div class="lang-switcher" role="group" aria-label="Sprache wählen">
+        <button class="lang-btn active" data-lang="de" aria-pressed="true">DE</button>
+        <button class="lang-btn"        data-lang="en" aria-pressed="false">EN</button>
+      </div>
+
+      <a href="login.html" class="btn btn-ghost nav-cta">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="5.5" r="3"/><path d="M2 14.5a6 6 0 0 1 12 0"/></svg>
+        <span data-i18n="nav.login">Anmelden</span>
+      </a>
+
+      <button
+        class="nav-hamburger"
+        id="hamburger"
+        aria-label="Menü öffnen"
+        data-i18n-aria="nav.aria_menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav Drawer -->
+<nav class="nav-mobile" id="mobile-nav" aria-label="Mobile Navigation">
+  <a href="#leistungen" data-i18n="nav.leistungen">Leistungen</a>
+  <a href="#vorteile"   data-i18n="nav.vorteile">Vorteile</a>
+  <a href="#simulation" data-i18n="nav.simulation">Simulation</a>
+  <a href="#kontakt"    data-i18n="nav.kontakt">Kontakt</a>
+  <a href="login.html" class="btn btn-ghost"
+     style="margin-top: 1rem; text-align: center; justify-content: center;">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="5.5" r="3"/><path d="M2 14.5a6 6 0 0 1 12 0"/></svg>
+    <span data-i18n="nav.login">Anmelden</span>
+  </a>
+  <!-- Sprachumschalter im Drawer -->
+  <div class="lang-switcher" role="group" aria-label="Sprache wählen" style="margin-top:auto;">
+    <button class="lang-btn active" data-lang="de" aria-pressed="true">DE</button>
+    <button class="lang-btn"        data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero" aria-labelledby="hero-heading">
+  <div class="hero-bg"></div>
+  <div class="hero-shapes" aria-hidden="true">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+  </div>
+
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-label" data-i18n="hero.label">Webbasierte Lernlösungen · B2B · Industrie</span>
+        <h1 id="hero-heading" data-i18n="hero.heading">Individuelles Lernen, das Ihre Mitarbeiter wirklich weiterbringt.</h1>
+        <p data-i18n="hero.text">CorpLean entwickelt maßgeschneiderte, webbasierte Lernkonzepte für Unternehmen im verarbeitenden und produzierenden Gewerbe – praxisnah, effizient und nachhaltig.</p>
+        <div class="hero-actions">
+          <a href="#kontakt" class="btn btn-primary">
+            <span data-i18n="hero.cta_primary">Beratung anfragen</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+          </a>
+          <a href="#leistungen" class="btn btn-ghost" data-i18n="hero.cta_secondary">Leistungen entdecken</a>
+        </div>
+      </div>
+
+      <!-- Visuelles Mockup-Element -->
+      <div class="hero-visual" aria-hidden="true">
+        <div style="position: relative;">
+          <div class="hero-card-mockup">
+            <div class="mockup-header">
+              <div class="mockup-avatar"></div>
+              <div class="mockup-title-lines">
+                <div class="l1"></div>
+                <div class="l2"></div>
+              </div>
+            </div>
+            <div class="mockup-progress-label" data-i18n="hero.mockup_progress">Ihr Lernfortschritt: Modul 3 / 5</div>
+            <div class="mockup-progress-bar">
+              <div class="mockup-progress-bar-fill"></div>
+            </div>
+            <div class="mockup-modules">
+              <div class="mockup-module">
+                <div class="mockup-module-icon done">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 5" stroke="#2E7D32" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="mockup-module-text"><div class="mt"></div><div class="ms"></div></div>
+              </div>
+              <div class="mockup-module">
+                <div class="mockup-module-icon active">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="#B8889A"/></svg>
+                </div>
+                <div class="mockup-module-text"><div class="mt"></div><div class="ms"></div></div>
+              </div>
+              <div class="mockup-module">
+                <div class="mockup-module-icon todo">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="4" stroke="#9A8E89" stroke-width="1.5"/></svg>
+                </div>
+                <div class="mockup-module-text"><div class="mt"></div><div class="ms"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mockup-badge mockup-badge-1">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 5" stroke="#2E7D32" stroke-width="2" stroke-linecap="round"/></svg>
+            <span data-i18n="hero.mockup_badge1">Modul abgeschlossen</span>
+          </div>
+          <div class="mockup-badge mockup-badge-2">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v4l2.5 2.5" stroke="#B8889A" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="6" stroke="#B8889A" stroke-width="1.5"/></svg>
+            <span data-i18n="hero.mockup_badge2">12 Min. verbleibend</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     STATISTIKEN
+════════════════════════════════════════════════════════════ -->
+<section class="stats-section section--alt" data-i18n-aria="stats.aria" aria-label="Kennzahlen">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="fade-in">
+        <div class="stat-item-val" data-target="120" data-suffix="+">0</div>
+        <div class="stat-item-label" data-i18n="stats.partners">Unternehmenspartner</div>
+      </div>
+      <div class="fade-in delay-1">
+        <div class="stat-item-val" data-target="98.2" data-suffix="%">0</div>
+        <div class="stat-item-label" data-i18n="stats.recommend">Weiterempfehlungsrate</div>
+      </div>
+      <div class="fade-in delay-2">
+        <div class="stat-item-val" data-target="25000" data-suffix="+">0</div>
+        <div class="stat-item-label" data-i18n="stats.employees">Trainierte Mitarbeiter</div>
+      </div>
+      <div class="fade-in delay-3">
+        <div class="stat-item-val" data-target="8" data-suffix=" Jahre"
+             data-i18n-suffix="stats.experience_suffix">0</div>
+        <div class="stat-item-label" data-i18n="stats.experience">Erfahrung in der Industrie</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     LEISTUNGEN
+════════════════════════════════════════════════════════════ -->
+<section class="section" id="leistungen" aria-labelledby="leistungen-heading">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-label fade-in" data-i18n="leistungen.label">Was wir für Sie tun</span>
+      <h2 id="leistungen-heading" class="fade-in delay-1" data-i18n="leistungen.heading">Unsere Leistungen</h2>
+      <p class="section-intro fade-in delay-2" data-i18n="leistungen.intro">
+        Von der ersten Analyse bis zum laufenden Betrieb – wir begleiten Sie auf dem gesamten Weg zu einer modernen Lernkultur in Ihrem Unternehmen.
+      </p>
+    </header>
+
+    <div class="leistungen-grid">
+
+      <article class="leistung-card fade-in">
+        <div class="leistung-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <h3 data-i18n="leistungen.card1_title">Maßgeschneiderte Lernpfade</h3>
+        <p data-i18n="leistungen.card1_text">Wir entwickeln Lerninhalte, die exakt auf Ihre Prozesse, Produkte und Mitarbeiter abgestimmt sind. Keine Standardlösungen – echte Individualität, die greift.</p>
+      </article>
+
+      <article class="leistung-card fade-in delay-1">
+        <div class="leistung-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3c-2.4 5.4-2.4 12.6 0 18M12 3c2.4 5.4 2.4 12.6 0 18M3 12h18"/>
+          </svg>
+        </div>
+        <h3 data-i18n="leistungen.card2_title">Webbasierte E-Learning-Module</h3>
+        <p data-i18n="leistungen.card2_text">Jederzeit und von jedem Gerät zugänglich. Ihre Mitarbeiter lernen flexibel im eigenen Tempo – ob am Schreibtisch, in der Produktion oder unterwegs.</p>
+      </article>
+
+      <article class="leistung-card fade-in delay-2">
+        <div class="leistung-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+            <path d="M7 8l3 3 2-2 3 3"/>
+          </svg>
+        </div>
+        <h3 data-i18n="leistungen.card3_title">Interaktive Simulationen</h3>
+        <p data-i18n="leistungen.card3_text">Komplexe Abläufe verständlich machen: Mit praxisnahen Simulationen üben Ihre Mitarbeiter Situationen, bevor sie im Alltag auf sie treffen – sicher und ohne Risiko.</p>
+      </article>
+
+      <article class="leistung-card fade-in delay-3">
+        <div class="leistung-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3 data-i18n="leistungen.card4_title">Persönliche Begleitung</h3>
+        <p data-i18n="leistungen.card4_text">Von der ersten Analyse über die Konzeption bis zur kontinuierlichen Weiterentwicklung: Wir sind Ihr verlässlicher Partner, der Ihr Unternehmen wirklich kennt.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     VORTEILE
+════════════════════════════════════════════════════════════ -->
+<section class="section section--alt" id="vorteile" aria-labelledby="vorteile-heading">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-label fade-in" data-i18n="vorteile.label">Überzeugende Gründe</span>
+      <h2 id="vorteile-heading" class="fade-in delay-1" data-i18n="vorteile.heading">Warum CorpLean?</h2>
+      <p class="section-intro fade-in delay-2" data-i18n="vorteile.intro">
+        Wir haben digitales Lernen für die Industrie von Grund auf gedacht – mit allem, was professionelle Unternehmen wirklich brauchen.
+      </p>
+    </header>
+
+    <div class="vorteile-grid">
+
+      <div class="vorteil-item fade-in">
+        <div class="vorteil-check" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8l3.5 3.5L13 5"/></svg>
+        </div>
+        <div class="vorteil-text">
+          <h3 data-i18n="vorteile.item1_title">100 % maßgeschneidert</h3>
+          <p data-i18n="vorteile.item1_text">Kein Einheitsprodukt – jede Lösung wird exklusiv für Ihr Unternehmen, Ihre Prozesse und Ihre Belegschaft entwickelt.</p>
+        </div>
+      </div>
+
+      <div class="vorteil-item fade-in delay-1">
+        <div class="vorteil-check" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2L8 5M8 11L8 14M2 8L5 8M11 8L14 8"/><circle cx="8" cy="8" r="3.5" stroke-width="1.5"/></svg>
+        </div>
+        <div class="vorteil-text">
+          <h3 data-i18n="vorteile.item2_title">DSGVO-konform</h3>
+          <p data-i18n="vorteile.item2_text">Datenschutz ist bei uns kein Nachgedanke. Alle Lernplattformen werden vollständig DSGVO-konform konzipiert und betrieben.</p>
+        </div>
+      </div>
+
+      <div class="vorteil-item fade-in delay-2">
+        <div class="vorteil-check" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8l3.5 3.5L13 5"/></svg>
+        </div>
+        <div class="vorteil-text">
+          <h3 data-i18n="vorteile.item3_title">Skalierbar &amp; flexibel</h3>
+          <p data-i18n="vorteile.item3_text">Wächst mit Ihrem Unternehmen mit. Von 10 bis 10.000 Mitarbeitern – unsere Lösungen passen sich an Ihre Anforderungen an.</p>
+        </div>
+      </div>
+
+      <div class="vorteil-item fade-in delay-3">
+        <div class="vorteil-check" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12l3-5 3 3 3-6 3 4"/></svg>
+        </div>
+        <div class="vorteil-text">
+          <h3 data-i18n="vorteile.item4_title">Messbare Lernerfolge</h3>
+          <p data-i18n="vorteile.item4_text">Transparentes Reporting und detaillierte Auswertungen zeigen Ihnen jederzeit, was wirklich hängenbleibt – und wo nachzusteuern ist.</p>
+        </div>
+      </div>
+
+      <div class="vorteil-item fade-in delay-4">
+        <div class="vorteil-check" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="12" height="8" rx="1.5"/><path d="M5 12v2M11 12v2M3 14h10"/></svg>
+        </div>
+        <div class="vorteil-text">
+          <h3 data-i18n="vorteile.item5_title">Geräteunabhängig</h3>
+          <p data-i18n="vorteile.item5_text">Desktop, Tablet, Smartphone – Lernen funktioniert überall und zu jeder Zeit, ohne zusätzliche Software-Installation.</p>
+        </div>
+      </div>
+
+      <div class="vorteil-item fade-in delay-5">
+        <div class="vorteil-check" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 14a5 5 0 0 1 10 0"/></svg>
+        </div>
+        <div class="vorteil-text">
+          <h3 data-i18n="vorteile.item6_title">Persönlicher Ansprechpartner</h3>
+          <p data-i18n="vorteile.item6_text">Ein fester Kontakt, der Ihr Unternehmen, Ihre Ziele und Ihre Mitarbeiter kennt – für schnelle Lösungen und echte Partnerschaft.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     SIMULATIONSPROGRAMM TEASER
+════════════════════════════════════════════════════════════ -->
+<section class="section simulation-section" id="simulation" aria-labelledby="simulation-heading">
+  <div class="container">
+    <div class="simulation-inner">
+
+      <div class="simulation-content">
+        <span class="section-label fade-in" data-i18n="simulation.label">Technologie-Highlight</span>
+        <h2 id="simulation-heading" class="fade-in delay-1"
+            data-i18n-html="simulation.heading">Das CorpLean<br>Simulationsprogramm</h2>
+        <p class="fade-in delay-2" data-i18n="simulation.text">
+          Erleben Sie industrielle Abläufe in einer sicheren, interaktiven Umgebung. Unser webbasiertes Simulationsprogramm ermöglicht praxisnahes Training ohne reale Risiken – direkt im Browser, ohne Installation.
+        </p>
+
+        <div class="simulation-features fade-in delay-3">
+          <div class="sim-feat">
+            <span class="sim-feat-dot"></span>
+            <span data-i18n="simulation.feat1">Realitätsnahe Szenarien aus dem produzierenden Gewerbe</span>
+          </div>
+          <div class="sim-feat">
+            <span class="sim-feat-dot"></span>
+            <span data-i18n="simulation.feat2">Sofortiges Feedback und adaptives Lernen</span>
+          </div>
+          <div class="sim-feat">
+            <span class="sim-feat-dot"></span>
+            <span data-i18n="simulation.feat3">Integration in bestehende Lernpfade</span>
+          </div>
+          <div class="sim-feat">
+            <span class="sim-feat-dot"></span>
+            <span data-i18n="simulation.feat4">Vollständig konfigurierbar für Ihre Prozesse</span>
+          </div>
+        </div>
+
+        <div class="fade-in delay-4">
+          <a href="simulation.html" class="btn btn-light">
+            <span data-i18n="simulation.cta">Simulation entdecken</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Simuliertes UI-Mockup -->
+      <div class="simulation-mockup fade-in delay-2" aria-hidden="true">
+        <div class="sim-mock-bar">
+          <div class="sim-mock-dot"></div>
+          <div class="sim-mock-dot"></div>
+          <div class="sim-mock-dot"></div>
+        </div>
+        <div class="sim-mock-content">
+          <div class="sim-scene-header">
+            <div class="sim-scene-title"></div>
+            <div class="sim-scene-badge" data-i18n="hero.mockup_sim_badge">Live-Simulation</div>
+          </div>
+          <div class="sim-scene-area">
+            <div class="sim-scene-icon">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="rgba(250,247,242,0.4)" stroke-width="1.5" stroke-linecap="round">
+                <rect x="8" y="20" width="48" height="32" rx="3"/>
+                <path d="M20 20V14a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v6"/>
+                <circle cx="32" cy="36" r="6"/>
+                <path d="M32 30v-4M32 42v-2M26 36h-2M40 36h-2"/>
+              </svg>
+            </div>
+          </div>
+          <div class="sim-stats">
+            <div class="sim-stat">
+              <div class="sim-stat-val">87%</div>
+              <div class="sim-stat-label" data-i18n="simulation.stat1">Erfolgsrate</div>
+            </div>
+            <div class="sim-stat">
+              <div class="sim-stat-val">4.2</div>
+              <div class="sim-stat-label" data-i18n="simulation.stat2">Durchschn. Versuche</div>
+            </div>
+            <div class="sim-stat">
+              <div class="sim-stat-val">12</div>
+              <div class="sim-stat-label" data-i18n="simulation.stat3">Szenarien</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     KONTAKT
+════════════════════════════════════════════════════════════ -->
+<section class="section" id="kontakt" aria-labelledby="kontakt-heading">
+  <div class="container">
+    <div class="kontakt-grid">
+
+      <div class="kontakt-info">
+        <span class="section-label fade-in" data-i18n="kontakt.label">Sprechen Sie uns an</span>
+        <h2 id="kontakt-heading" class="fade-in delay-1" data-i18n="kontakt.heading">Lernen Sie uns kennen</h2>
+        <p class="fade-in delay-2" data-i18n="kontakt.text">
+          Interessiert? Wir freuen uns auf Ihre Anfrage. Schildern Sie uns Ihre Situation – gemeinsam finden wir die passende Lernlösung für Ihr Unternehmen.
+        </p>
+
+        <div class="kontakt-details fade-in delay-3">
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <path d="M3 8l9 6 9-6M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/>
+              </svg>
+            </div>
+            <div class="kontakt-item-text">
+              <strong data-i18n="kontakt.detail_email">E-Mail</strong>
+              <span>info@corplean.de</span>
+            </div>
+          </div>
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.14 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.05 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.12a16 16 0 0 0 5.81 5.81l1.19-1.19a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16a2 2 0 0 1 1 .92z"/>
+              </svg>
+            </div>
+            <div class="kontakt-item-text">
+              <strong data-i18n="kontakt.detail_phone">Telefon</strong>
+              <span>+49 (0) 000 / 000 000 – 0</span>
+            </div>
+          </div>
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+            </div>
+            <div class="kontakt-item-text">
+              <strong data-i18n="kontakt.detail_location">Standort</strong>
+              <span data-i18n="kontakt.detail_location_val">Deutschland</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kontaktformular -->
+      <div class="fade-in delay-2">
+        <div class="kontakt-form">
+          <form id="contact-form" novalidate>
+            <div id="form-fields">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="f-name" data-i18n="form.name_req">Name *</label>
+                  <input type="text" id="f-name" name="name" required autocomplete="name"
+                    data-i18n-placeholder="form.name_placeholder"
+                    placeholder="Max Mustermann" />
+                </div>
+                <div class="form-group">
+                  <label for="f-email" data-i18n="form.email_req">E-Mail-Adresse *</label>
+                  <input type="email" id="f-email" name="email" required autocomplete="email"
+                    data-i18n-placeholder="form.email_placeholder"
+                    placeholder="name@unternehmen.de" />
+                </div>
+                <div class="form-group">
+                  <label for="f-company" data-i18n="form.company_label">Unternehmen</label>
+                  <input type="text" id="f-company" name="company" autocomplete="organization"
+                    data-i18n-placeholder="form.company_placeholder"
+                    placeholder="Musterfirma GmbH" />
+                </div>
+                <div class="form-group">
+                  <label for="f-phone" data-i18n="form.phone_label">Telefon</label>
+                  <input type="tel" id="f-phone" name="phone" autocomplete="tel"
+                    data-i18n-placeholder="form.phone_placeholder"
+                    placeholder="+49 (0) 000 / 000 000" />
+                </div>
+                <div class="form-group full">
+                  <label for="f-topic" data-i18n="form.topic_label">Thema</label>
+                  <select id="f-topic" name="topic"
+                    data-i18n-options="form.topic_options"
+                    data-i18n-default="form.topic_default">
+                    <option value="">Bitte wählen …</option>
+                    <option>E-Learning-Konzept für mein Unternehmen</option>
+                    <option>Simulationsprogramm – Demo-Anfrage</option>
+                    <option>Allgemeine Beratung</option>
+                    <option>Partnerschaft / Kooperation</option>
+                    <option>Sonstiges</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="f-message" data-i18n="form.message_req">Ihre Nachricht *</label>
+                  <textarea id="f-message" name="message" required
+                    data-i18n-placeholder="form.message_placeholder"
+                    placeholder="Beschreiben Sie kurz Ihr Anliegen oder Ihre Anforderungen …"></textarea>
+                </div>
+              </div>
+              <div class="form-submit">
+                <button type="submit" class="btn btn-primary">
+                  <span data-i18n="form.submit">Nachricht senden</span>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+                </button>
+              </div>
+              <p class="form-note" data-i18n="form.note">* Pflichtfelder. Ihre Daten werden vertraulich behandelt und nicht an Dritte weitergegeben.</p>
+            </div>
+
+            <div id="form-success" class="form-success" role="alert">
+              <div class="form-success-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 14l6.5 6.5L23 8"/></svg>
+              </div>
+              <h3 data-i18n="form.success_heading">Vielen Dank für Ihre Anfrage!</h3>
+              <p data-i18n="form.success_text">Wir haben Ihre Nachricht erhalten und melden uns in der Regel innerhalb von 1–2 Werktagen bei Ihnen.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Corp<span>Lean</span></a>
+        <p data-i18n="footer.brand_text">Individuelle, webbasierte Lernkonzepte für Unternehmen im verarbeitenden und produzierenden Gewerbe. Professionell, praxisnah, nachhaltig.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.col1_heading">Navigation</h4>
+        <ul>
+          <li><a href="#leistungen" data-i18n="nav.leistungen">Leistungen</a></li>
+          <li><a href="#vorteile"   data-i18n="nav.vorteile">Vorteile</a></li>
+          <li><a href="#simulation" data-i18n="nav.simulation">Simulation</a></li>
+          <li><a href="#kontakt"    data-i18n="nav.kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.col2_heading">Angebote</h4>
+        <ul>
+          <li><a href="simulation.html" data-i18n="footer.col2_simulation">Simulationsprogramm</a></li>
+          <li><a href="#leistungen"     data-i18n="footer.col2_elearning">E-Learning-Module</a></li>
+          <li><a href="#leistungen"     data-i18n="footer.col2_lernpfade">Lernpfade</a></li>
+          <li><a href="#kontakt"        data-i18n="footer.col2_beratung">Beratung anfragen</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.col3_heading">Rechtliches</h4>
+        <ul>
+          <li><a href="impressum.html"   data-i18n="footer.col3_impressum">Impressum</a></li>
+          <li><a href="datenschutz.html" data-i18n="footer.col3_datenschutz">Datenschutz</a></li>
+          <li><a href="kontakt.html"     data-i18n="footer.col3_kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 CorpLean. <span data-i18n="footer.copyright">Alle Rechte vorbehalten.</span></p>
+      <div class="footer-legal">
+        <a href="impressum.html"   data-i18n="footer.col3_impressum">Impressum</a>
+        <a href="datenschutz.html" data-i18n="footer.col3_datenschutz">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kontaktieren Sie CorpLean – wir beraten Sie gerne zu individuellen Lernlösungen für Ihr Unternehmen." />
+  <title>Kontakt – CorpLean</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .kontakt-page-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: start;
+      padding-block: clamp(3rem, 7vw, 5rem);
+    }
+    .kontakt-page-info .section-label { text-align: left; margin-bottom: .75rem; }
+    .kontakt-page-info h2 { text-align: left; margin-bottom: 1rem; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .kontakt-page-info > p { margin-bottom: 2rem; }
+    .kontakt-detail-card {
+      background: var(--clr-bg-card);
+      border: 1px solid var(--clr-border-light);
+      border-radius: var(--r-lg);
+      padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .map-placeholder {
+      background: var(--clr-bg-alt);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--r-lg);
+      height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: .75rem;
+      color: var(--clr-text-muted);
+      font-size: .85rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 860px) { .kontakt-page-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar" role="navigation" aria-label="Hauptnavigation">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo"
+         data-i18n-aria="nav.aria_logo" aria-label="CorpLean Startseite">Corp<span>Lean</span></a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html#leistungen" data-i18n="nav.leistungen">Leistungen</a></li>
+        <li><a href="index.html#vorteile"   data-i18n="nav.vorteile">Vorteile</a></li>
+        <li><a href="index.html#simulation" data-i18n="nav.simulation">Simulation</a></li>
+        <li><a href="kontakt.html"          data-i18n="nav.kontakt">Kontakt</a></li>
+      </ul>
+      <div class="lang-switcher" role="group" aria-label="Sprache wählen">
+        <button class="lang-btn active" data-lang="de" aria-pressed="true">DE</button>
+        <button class="lang-btn"        data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a href="login.html" class="btn btn-ghost nav-cta">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="5.5" r="3"/><path d="M2 14.5a6 6 0 0 1 12 0"/></svg>
+        <span data-i18n="nav.login">Anmelden</span>
+      </a>
+      <button class="nav-hamburger" id="hamburger"
+              data-i18n-aria="nav.aria_menu" aria-label="Menü öffnen"
+              aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<nav class="nav-mobile" id="mobile-nav" aria-label="Mobile Navigation">
+  <a href="index.html#leistungen" data-i18n="nav.leistungen">Leistungen</a>
+  <a href="index.html#vorteile"   data-i18n="nav.vorteile">Vorteile</a>
+  <a href="index.html#simulation" data-i18n="nav.simulation">Simulation</a>
+  <a href="kontakt.html"          data-i18n="nav.kontakt">Kontakt</a>
+  <div class="lang-switcher" role="group" aria-label="Sprache wählen" style="margin-top:auto;">
+    <button class="lang-btn active" data-lang="de" aria-pressed="true">DE</button>
+    <button class="lang-btn"        data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</nav>
+
+<main>
+  <div class="subpage-hero">
+    <div class="container">
+      <span class="section-label" data-i18n="kontaktpage.label">Wir freuen uns von Ihnen zu hören</span>
+      <h1 data-i18n="kontaktpage.heading">Kontakt aufnehmen</h1>
+      <p data-i18n="kontaktpage.subheading">Persönliche Beratung, Demo-Anfragen oder allgemeine Fragen – wir sind für Sie da.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="kontakt-page-grid">
+
+      <div class="kontakt-page-info fade-in">
+        <span class="section-label" data-i18n="kontaktpage.info_label">Direkt erreichen</span>
+        <h2 data-i18n="kontaktpage.info_heading">Sprechen Sie uns an</h2>
+        <p data-i18n="kontaktpage.info_text">Kein langer Prozess, kein Callcenter – Sie erreichen uns direkt und erhalten eine persönliche Antwort, in der Regel innerhalb von 1–2 Werktagen.</p>
+
+        <div class="kontakt-detail-card">
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <path d="M3 8l9 6 9-6M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/>
+              </svg>
+            </div>
+            <div class="kontakt-item-text">
+              <strong data-i18n="kontakt.detail_email">E-Mail</strong>
+              <span><a href="mailto:info@corplean.de" style="color:var(--clr-accent);">info@corplean.de</a></span>
+            </div>
+          </div>
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.14 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.05 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.12a16 16 0 0 0 5.81 5.81l1.19-1.19a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16a2 2 0 0 1 1 .92z"/>
+              </svg>
+            </div>
+            <div class="kontakt-item-text">
+              <strong data-i18n="kontakt.detail_phone">Telefon</strong>
+              <span>+49 (0) 000 / 000 000 – 0</span>
+            </div>
+          </div>
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <div class="kontakt-item-text">
+              <strong data-i18n="kontaktpage.hours_label">Erreichbarkeit</strong>
+              <span data-i18n="kontaktpage.hours_value">Mo–Fr: 08:00 – 17:00 Uhr</span>
+            </div>
+          </div>
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+            </div>
+            <div class="kontakt-item-text">
+              <strong data-i18n="kontaktpage.address_label">Adresse</strong>
+              <span data-i18n="kontaktpage.address_value">Musterstraße 1, 12345 Musterstadt</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-placeholder" aria-label="Kartenplatzhalter">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--clr-text-muted)" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+          <span data-i18n="kontaktpage.map_placeholder">Kartenansicht (Platzhalter)</span>
+        </div>
+      </div>
+
+      <!-- Formular -->
+      <div class="fade-in delay-2">
+        <div class="kontakt-form">
+          <h3 style="margin-bottom: 1.5rem; font-size: 1.1rem;" data-i18n="kontaktpage.form_heading">Nachricht schreiben</h3>
+          <form id="contact-form" novalidate>
+            <div id="form-fields">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="f-name" data-i18n="form.name_req">Name *</label>
+                  <input type="text" id="f-name" name="name" required autocomplete="name"
+                    data-i18n-placeholder="form.name_placeholder" placeholder="Max Mustermann" />
+                </div>
+                <div class="form-group">
+                  <label for="f-email" data-i18n="form.email_req">E-Mail-Adresse *</label>
+                  <input type="email" id="f-email" name="email" required autocomplete="email"
+                    data-i18n-placeholder="form.email_placeholder" placeholder="name@unternehmen.de" />
+                </div>
+                <div class="form-group">
+                  <label for="f-company" data-i18n="form.company_label">Unternehmen</label>
+                  <input type="text" id="f-company" name="company" autocomplete="organization"
+                    data-i18n-placeholder="form.company_placeholder" placeholder="Musterfirma GmbH" />
+                </div>
+                <div class="form-group">
+                  <label for="f-phone" data-i18n="form.phone_label">Telefon</label>
+                  <input type="tel" id="f-phone" name="phone" autocomplete="tel"
+                    data-i18n-placeholder="form.phone_placeholder" placeholder="+49 (0) 000 / 000 000" />
+                </div>
+                <div class="form-group full">
+                  <label for="f-topic" data-i18n="form.topic_label">Thema</label>
+                  <select id="f-topic" name="topic"
+                    data-i18n-options="form.topic_options"
+                    data-i18n-default="form.topic_default">
+                    <option value="">Bitte wählen …</option>
+                    <option>E-Learning-Konzept für mein Unternehmen</option>
+                    <option>Simulationsprogramm – Demo-Anfrage</option>
+                    <option>Allgemeine Beratung</option>
+                    <option>Partnerschaft / Kooperation</option>
+                    <option>Sonstiges</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="f-message" data-i18n="form.message_req">Ihre Nachricht *</label>
+                  <textarea id="f-message" name="message" required
+                    data-i18n-placeholder="form.message_placeholder"
+                    placeholder="Beschreiben Sie kurz Ihr Anliegen oder Ihre Anforderungen …"></textarea>
+                </div>
+              </div>
+              <div class="form-submit">
+                <button type="submit" class="btn btn-primary">
+                  <span data-i18n="form.submit">Nachricht senden</span>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+                </button>
+              </div>
+              <p class="form-note">
+                <span data-i18n="form.note">* Pflichtfelder. Ihre Daten werden vertraulich behandelt und nicht an Dritte weitergegeben.</span>
+                <a href="datenschutz.html" data-i18n="footer.col3_datenschutz" style="color:var(--clr-accent);text-decoration:underline;margin-left:.25rem;">Datenschutz</a>
+              </p>
+            </div>
+
+            <div id="form-success" class="form-success" role="alert">
+              <div class="form-success-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 14l6.5 6.5L23 8"/></svg>
+              </div>
+              <h3 data-i18n="form.success_heading">Vielen Dank!</h3>
+              <p data-i18n="form.success_text">Ihre Nachricht ist bei uns eingegangen. Wir melden uns innerhalb von 1–2 Werktagen bei Ihnen.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+      <p><a href="index.html" style="color:rgba(250,247,242,.5);">Corp<span style="color:var(--clr-accent-light);">Lean</span></a> &nbsp;·&nbsp; &copy; 2024 <span data-i18n="footer.copyright">Alle Rechte vorbehalten.</span></p>
+      <div class="footer-legal">
+        <a href="impressum.html"   data-i18n="footer.col3_impressum">Impressum</a>
+        <a href="datenschutz.html" data-i18n="footer.col3_datenschutz">Datenschutz</a>
+        <a href="kontakt.html"     data-i18n="footer.col3_kontakt">Kontakt</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

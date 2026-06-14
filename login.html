@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Anmelden – CorpLean</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* ── Login-seitenspezifische Styles ── */
+    .login-page {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: var(--clr-bg-alt);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Dezente Hintergrundformen – analog zum Hero */
+    .login-bg-shapes { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .login-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .10;
+    }
+    .login-shape-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--clr-accent-light), transparent 70%);
+      top: -160px; right: -120px;
+      animation: floatShape 24s ease-in-out infinite;
+    }
+    .login-shape-2 {
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, #D4B896, transparent 70%);
+      bottom: -80px; left: -80px;
+      animation: floatShape 30s ease-in-out infinite reverse;
+    }
+
+    /* Minimale Navbar */
+    .login-nav {
+      position: relative; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem clamp(1.25rem, 4vw, 2.5rem);
+      background: rgba(243,237,228,.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--clr-border-light);
+    }
+    .login-nav-right { display: flex; align-items: center; gap: 1rem; }
+
+    /* Zentrierte Karte */
+    .login-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      position: relative; z-index: 1;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--clr-bg-card);
+      border: 1px solid var(--clr-border-light);
+      border-radius: var(--r-xl);
+      padding: clamp(2rem, 5vw, 2.75rem);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Platzhalter-Badge */
+    .login-placeholder-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .72rem; font-weight: 600; letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      background: var(--clr-accent-subtle);
+      padding: .3rem .75rem; border-radius: 100px;
+      margin-bottom: 1.75rem;
+    }
+    .login-placeholder-badge::before {
+      content: '';
+      width: 5px; height: 5px;
+      background: var(--clr-accent);
+      border-radius: 50%;
+    }
+
+    /* Logo zentriert */
+    .login-logo {
+      display: block;
+      text-align: center;
+      font-size: 1.5rem; font-weight: 700;
+      letter-spacing: -.03em;
+      color: var(--clr-text);
+      margin-bottom: 1.75rem;
+    }
+    .login-logo span { color: var(--clr-accent); }
+
+    /* Überschrift */
+    .login-card h1 {
+      font-size: 1.5rem; font-weight: 700; text-align: center;
+      margin-bottom: .5rem;
+    }
+    .login-card .login-sub {
+      text-align: center; font-size: .9rem;
+      color: var(--clr-text-sec); margin-bottom: 2rem;
+    }
+
+    /* Formular */
+    .login-form { display: flex; flex-direction: column; gap: 1.1rem; }
+    .login-form .form-group label { font-size: .82rem; }
+
+    /* Optionen-Zeile */
+    .login-options {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: .5rem; flex-wrap: wrap;
+    }
+    .login-checkbox {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .82rem; color: var(--clr-text-sec); cursor: pointer;
+    }
+    .login-checkbox input[type="checkbox"] {
+      width: 15px; height: 15px;
+      accent-color: var(--clr-accent);
+      cursor: pointer;
+    }
+    .login-forgot {
+      font-size: .82rem; color: var(--clr-accent);
+      text-decoration: underline; text-underline-offset: 2px;
+      transition: color var(--tr);
+    }
+    .login-forgot:hover { color: var(--clr-accent-hover); }
+
+    /* Submit */
+    .login-submit { margin-top: .5rem; }
+    .login-submit .btn { width: 100%; justify-content: center; }
+
+    /* Trennlinie + Hinweis */
+    .login-divider {
+      border: none;
+      border-top: 1px solid var(--clr-border-light);
+      margin: 1.5rem 0;
+    }
+    .login-no-account {
+      text-align: center;
+      font-size: .85rem;
+      color: var(--clr-text-sec);
+    }
+    .login-no-account a {
+      color: var(--clr-accent);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Platzhalter-Hinweis am Ende */
+    .login-notice {
+      margin-top: 1.25rem;
+      padding: .85rem 1rem;
+      background: var(--clr-bg-alt);
+      border-radius: var(--r-sm);
+      border: 1px solid var(--clr-border-light);
+      font-size: .78rem;
+      color: var(--clr-text-muted);
+      text-align: center;
+      line-height: 1.55;
+    }
+
+    /* Minimaler Footer */
+    .login-footer {
+      position: relative; z-index: 1;
+      padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem);
+      border-top: 1px solid var(--clr-border-light);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: .75rem;
+      background: rgba(243,237,228,.6);
+    }
+    .login-footer p, .login-footer a {
+      font-size: .78rem; color: var(--clr-text-muted);
+    }
+    .login-footer a:hover { color: var(--clr-accent); }
+    .login-footer-links { display: flex; gap: 1.25rem; }
+  </style>
+</head>
+<body>
+
+<div class="login-bg-shapes" aria-hidden="true">
+  <div class="login-shape login-shape-1"></div>
+  <div class="login-shape login-shape-2"></div>
+</div>
+
+<!-- Minimale Navigation -->
+<header class="login-nav" role="banner">
+  <a href="index.html" class="nav-logo" data-i18n-aria="nav.aria_logo" aria-label="CorpLean Startseite">Corp<span>Lean</span></a>
+  <div class="login-nav-right">
+    <div class="lang-switcher" role="group" aria-label="Sprache wählen">
+      <button class="lang-btn active" data-lang="de" aria-pressed="true">DE</button>
+      <button class="lang-btn"        data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a href="index.html" class="btn btn-ghost" style="font-size:.85rem; padding:.55rem 1.1rem;">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+      <span data-i18n="nav.back_to_site">Zurück zur Website</span>
+    </a>
+  </div>
+</header>
+
+<!-- Login-Karte -->
+<main class="login-main" id="main-content">
+  <div class="login-card">
+
+    <div class="login-placeholder-badge" data-i18n="simpage.badge">Demnächst verfügbar</div>
+
+    <a href="index.html" class="login-logo">Corp<span>Lean</span></a>
+
+    <h1 data-i18n="login.heading">Willkommen zurück</h1>
+    <p class="login-sub" data-i18n="login.subtext">Melden Sie sich in Ihrem CorpLean-Konto an.</p>
+
+    <form class="login-form" id="login-form" novalidate>
+
+      <div class="form-group">
+        <label for="login-email" data-i18n="login.email_label">E-Mail-Adresse</label>
+        <input
+          type="email"
+          id="login-email"
+          name="email"
+          autocomplete="email"
+          data-i18n-placeholder="login.email_placeholder"
+          placeholder="name@unternehmen.de"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="login-password" data-i18n="login.password_label">Passwort</label>
+        <input
+          type="password"
+          id="login-password"
+          name="password"
+          autocomplete="current-password"
+          data-i18n-placeholder="login.password_placeholder"
+          placeholder="••••••••"
+        />
+      </div>
+
+      <div class="login-options">
+        <label class="login-checkbox">
+          <input type="checkbox" name="remember" />
+          <span data-i18n="login.remember">Angemeldet bleiben</span>
+        </label>
+        <a href="#" class="login-forgot" data-i18n="login.forgot">Passwort vergessen?</a>
+      </div>
+
+      <div class="login-submit">
+        <button type="submit" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="5.5" r="3"/><path d="M2 14.5a6 6 0 0 1 12 0"/></svg>
+          <span data-i18n="login.submit">Anmelden</span>
+        </button>
+      </div>
+
+    </form>
+
+    <hr class="login-divider" />
+
+    <p class="login-no-account">
+      <span data-i18n="login.no_account">Noch kein Konto?</span>
+      <a href="kontakt.html" data-i18n="login.contact_link" style="margin-left:.3rem;">Kontakt aufnehmen</a>
+    </p>
+
+    <div class="login-notice" data-i18n="login.placeholder_note">
+      Diese Seite ist noch ein Platzhalter – die Login-Funktion wird in Kürze verfügbar sein.
+    </div>
+
+  </div>
+</main>
+
+<!-- Minimaler Footer -->
+<footer class="login-footer" role="contentinfo">
+  <p>&copy; 2024 CorpLean. <span data-i18n="footer.copyright">Alle Rechte vorbehalten.</span></p>
+  <div class="login-footer-links">
+    <a href="impressum.html"   data-i18n="footer.col3_impressum">Impressum</a>
+    <a href="datenschutz.html" data-i18n="footer.col3_datenschutz">Datenschutz</a>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script>
+  /* Formular-Submit auf Login-Seite: Platzhalter-Verhalten */
+  document.getElementById('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    const originalHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span style="opacity:.6" data-i18n="login.submit">Anmelden</span>';
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.innerHTML = originalHTML;
+    }, 1800);
+  });
+</script>
+</body>
+</html>
